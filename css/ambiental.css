@@ -1,0 +1,19 @@
+/* Página Ambiental — complementa styles.css e servicos.css */
+
+.card-risco { background: #FCEBEB; border-color: #F7C1C1; }
+.card-risco:hover { border-color: #e79a9a; box-shadow: var(--shadow); }
+.card-risco h3 { margin-top: 0; color: #7a1f1f; }
+.card-risco p { color: #6b3a3a; }
+
+.sec-legislacao { background: var(--cinza); }
+.sec-impacto { background: var(--verde-claro); }
+.sec-impacto .section-title { color: var(--verde-hover); }
+
+.passos-5 { grid-template-columns: repeat(5, 1fr); }
+
+@media (max-width: 900px) {
+  .passos-5 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 720px) {
+  .passos-5 { grid-template-columns: 1fr; }
+}
