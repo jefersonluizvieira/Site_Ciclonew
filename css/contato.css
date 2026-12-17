@@ -1,0 +1,46 @@
+/* Página de contato — complementa styles.css e servicos.css */
+
+.promessas-hero { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 26px; }
+.promessas-hero li { color: #3d6a5b; font-weight: 500; }
+
+.contato-grid { display: grid; grid-template-columns: 1.35fr .65fr; gap: clamp(32px, 6vw, 72px); align-items: start; }
+.formulario-contato { margin-top: 36px; }
+
+.perfis { border: 0; padding: 0; margin: 0; }
+.perfis legend { font-size: 14px; font-weight: 600; color: var(--texto); margin-bottom: 10px; }
+.perfil-opcoes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.perfil-opcoes label {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 10px 8px; text-align: center;
+  border: 1px solid var(--borda); border-radius: var(--raio-sm);
+  font-weight: 600; font-size: 15px; cursor: pointer;
+  transition: border-color .18s ease, background .18s ease, color .18s ease;
+}
+.perfil-opcoes input { accent-color: var(--verde); width: 18px; height: 18px; flex: none; }
+.perfil-opcoes label:hover { border-color: var(--verde-mid); }
+.perfil-opcoes label:has(input:checked) { background: var(--verde-claro); border-color: var(--verde); color: var(--verde-hover); }
+.perfil-opcoes label:has(input:focus-visible) { outline: 3px solid var(--verde-mid); outline-offset: 2px; }
+
+.passos-contato { grid-template-columns: repeat(3, 1fr); margin-top: 40px; }
+
+.contato-aside { background: var(--cinza); border: 1px solid var(--borda); border-radius: var(--raio); padding: clamp(24px, 3vw, 34px); position: sticky; top: 104px; }
+.contato-aside h2 { font-size: 24px; margin-bottom: 8px; }
+.canal { padding-block: 18px; border-top: 1px solid var(--borda); }
+.canal h3 { font-size: 15px; color: var(--verde); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+.canal p { font-weight: 500; }
+.canal a { color: var(--verde-hover); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.canal-nota { color: var(--muted); font-size: 14px; font-weight: 400; margin-top: 4px; }
+
+.sec-faq { background: var(--verde-claro); }
+.faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(32px, 6vw, 72px); align-items: start; }
+.faq-grid .acordeao { margin-top: 0; }
+
+@media (max-width: 900px) {
+  .contato-grid, .faq-grid { grid-template-columns: 1fr; }
+  .contato-aside { position: static; }
+  .faq-grid .acordeao { margin-top: 8px; }
+}
+@media (max-width: 720px) {
+  .perfil-opcoes { grid-template-columns: repeat(2, 1fr); }
+  .passos-contato { grid-template-columns: 1fr; }
+}
