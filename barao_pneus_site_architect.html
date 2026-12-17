@@ -1,0 +1,553 @@
+
+<style>
+  :root { --green: #0F6E56; --green-light: #E1F5EE; --green-mid: #1D9E75; --amber: #BA7517; --amber-light: #FAEEDA; --gray-soft: #F1EFE8; --radius: 10px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-size: 14px; }
+
+  .header { padding: 1.5rem 1.25rem 1rem; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .header h1 { font-size: 17px; font-weight: 500; color: var(--color-text-primary); }
+  .header p { font-size: 13px; color: var(--color-text-secondary); margin-top: 4px; }
+
+  .tabs { display: flex; gap: 4px; padding: 1rem 1.25rem 0; border-bottom: 0.5px solid var(--color-border-tertiary); flex-wrap: wrap; }
+  .tab { padding: 6px 14px; font-size: 13px; border-radius: 20px; cursor: pointer; border: 0.5px solid var(--color-border-secondary); color: var(--color-text-secondary); background: transparent; transition: all .15s; }
+  .tab:hover { background: var(--color-background-secondary); }
+  .tab.active { background: #0F6E56; color: #fff; border-color: #0F6E56; font-weight: 500; }
+
+  .content { padding: 1.25rem; }
+
+  /* === OVERVIEW TAB === */
+  .site-map { display: flex; flex-direction: column; gap: 12px; }
+  .page-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--radius); overflow: hidden; cursor: pointer; transition: border-color .15s; }
+  .page-card:hover { border-color: #1D9E75; }
+  .page-card.active-card { border-color: #0F6E56; border-width: 1px; }
+  .page-header { display: flex; align-items: center; gap: 10px; padding: 12px 14px; }
+  .page-badge { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+  .page-title { font-weight: 500; font-size: 14px; color: var(--color-text-primary); }
+  .page-subtitle { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+  .page-meta { display: flex; gap: 8px; padding: 0 14px 12px; flex-wrap: wrap; }
+  .badge { font-size: 11px; padding: 3px 9px; border-radius: 20px; font-weight: 500; }
+  .badge-green { background: #E1F5EE; color: #085041; }
+  .badge-amber { background: #FAEEDA; color: #633806; }
+  .badge-blue { background: #E6F1FB; color: #0C447C; }
+  .badge-gray { background: #F1EFE8; color: #444441; }
+
+  /* === DETAIL VIEW === */
+  .detail-panel { display: none; }
+  .detail-panel.visible { display: block; }
+  .detail-section { margin-bottom: 1.25rem; }
+  .detail-section h3 { font-size: 13px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; }
+  .detail-list { list-style: none; padding: 0; }
+  .detail-list li { font-size: 13px; color: var(--color-text-primary); padding: 5px 0; border-bottom: 0.5px solid var(--color-border-tertiary); display: flex; align-items: flex-start; gap: 8px; }
+  .detail-list li:last-child { border-bottom: none; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: #1D9E75; flex-shrink: 0; margin-top: 5px; }
+  .cta-box { background: #E1F5EE; border-radius: 8px; padding: 12px 14px; }
+  .cta-box strong { font-size: 13px; font-weight: 500; color: #085041; display: block; margin-bottom: 4px; }
+  .cta-box span { font-size: 13px; color: #0F6E56; }
+
+  /* === FLUXO TAB === */
+  .flow-container { overflow-x: auto; }
+  .flow-stage { margin-bottom: 1.5rem; }
+  .flow-stage-title { font-size: 12px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+  .flow-arrow { font-size: 16px; color: #1D9E75; }
+  .flow-steps { display: flex; gap: 8px; flex-wrap: wrap; }
+  .flow-step { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: 8px; padding: 10px 12px; font-size: 13px; color: var(--color-text-primary); flex: 1; min-width: 110px; max-width: 180px; }
+  .flow-step strong { display: block; font-weight: 500; margin-bottom: 3px; }
+  .flow-step span { font-size: 12px; color: var(--color-text-secondary); }
+  .funnel-visual { display: flex; flex-direction: column; align-items: center; gap: 0; margin: 1rem 0; }
+  .funnel-row { display: flex; align-items: center; gap: 8px; width: 100%; padding: 4px 0; }
+  .funnel-bar { height: 36px; border-radius: 6px; background: #1D9E75; display: flex; align-items: center; padding: 0 12px; font-size: 12px; color: #fff; font-weight: 500; transition: width .3s; }
+  .funnel-label { font-size: 12px; color: var(--color-text-secondary); min-width: 70px; text-align: right; }
+
+  /* === NAVEGAÇÃO TAB === */
+  .nav-tree { padding: 0; }
+  .nav-item { padding: 10px 14px; border-bottom: 0.5px solid var(--color-border-tertiary); display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--color-text-primary); }
+  .nav-item.primary { font-weight: 500; }
+  .nav-item.sub { padding-left: 32px; color: var(--color-text-secondary); }
+  .nav-icon { width: 20px; height: 20px; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; }
+
+  /* === SEO / CONVERSÃO TAB === */
+  .priority-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .priority-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: 8px; padding: 12px; }
+  .priority-card h4 { font-size: 13px; font-weight: 500; margin-bottom: 6px; color: var(--color-text-primary); }
+  .priority-card p { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+  .priority-card.highlight { border-color: #1D9E75; }
+  .keyword-chip { display: inline-block; font-size: 11px; padding: 3px 8px; border-radius: 4px; background: var(--color-background-secondary); color: var(--color-text-secondary); margin: 3px 3px 3px 0; border: 0.5px solid var(--color-border-tertiary); }
+
+  .back-btn { font-size: 13px; color: #0F6E56; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; padding: 6px 0; margin-bottom: 12px; background: none; border: none; }
+  .back-btn:hover { text-decoration: underline; }
+
+  .section-divider { height: 0.5px; background: var(--color-border-tertiary); margin: 1rem 0; }
+</style>
+
+<div class="header">
+  <h1>Barão Pneus — Arquitetura do Site</h1>
+  <p>Estratégia completa: páginas, objetivos, fluxo e conversão</p>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab('overview')">Páginas</button>
+  <button class="tab" onclick="showTab('fluxo')">Fluxo do usuário</button>
+  <button class="tab" onclick="showTab('nav')">Navegação</button>
+  <button class="tab" onclick="showTab('seo')">SEO & Conversão</button>
+</div>
+
+<!-- ===================== OVERVIEW TAB ===================== -->
+<div id="tab-overview" class="content">
+  <div id="overview-list" class="site-map">
+
+    <div class="page-card" onclick="showDetail('home')">
+      <div class="page-header">
+        <div class="page-badge" style="background:#E1F5EE;">🏠</div>
+        <div><div class="page-title">Home</div><div class="page-subtitle">Primeira impressão + conversão imediata</div></div>
+      </div>
+      <div class="page-meta">
+        <span class="badge badge-green">Prioridade máxima</span>
+        <span class="badge badge-blue">CTA principal</span>
+        <span class="badge badge-gray">SEO estratégico</span>
+      </div>
+    </div>
+
+    <div class="page-card" onclick="showDetail('sobre')">
+      <div class="page-header">
+        <div class="page-badge" style="background:#FAEEDA;">🏢</div>
+        <div><div class="page-title">Sobre a Empresa</div><div class="page-subtitle">Credibilidade + história da Barão</div></div>
+      </div>
+      <div class="page-meta">
+        <span class="badge badge-amber">Confiança</span>
+        <span class="badge badge-blue">Missão ambiental</span>
+      </div>
+    </div>
+
+    <div class="page-card" onclick="showDetail('servicos')">
+      <div class="page-header">
+        <div class="page-badge" style="background:#E6F1FB;">⚙️</div>
+        <div><div class="page-title">Serviços</div><div class="page-subtitle">O que oferecemos + capacidade operacional</div></div>
+      </div>
+      <div class="page-meta">
+        <span class="badge badge-green">Conversão alta</span>
+        <span class="badge badge-blue">Detalhamento técnico</span>
+        <span class="badge badge-gray">Municípios atendidos</span>
+      </div>
+    </div>
+
+    <div class="page-card" onclick="showDetail('ambiental')">
+      <div class="page-header">
+        <div class="page-badge" style="background:#E1F5EE;">🌿</div>
+        <div><div class="page-title">Impacto Ambiental</div><div class="page-subtitle">Responsabilidade e conformidade legal</div></div>
+      </div>
+      <div class="page-meta">
+        <span class="badge badge-green">Diferencial</span>
+        <span class="badge badge-amber">Conformidade ABNT/Ibama</span>
+      </div>
+    </div>
+
+    <div class="page-card" onclick="showDetail('municipios')">
+      <div class="page-header">
+        <div class="page-badge" style="background:#F1EFE8;">📍</div>
+        <div><div class="page-title">Municípios Atendidos</div><div class="page-subtitle">Área de cobertura + expansão</div></div>
+      </div>
+      <div class="page-meta">
+        <span class="badge badge-blue">SEO local</span>
+        <span class="badge badge-gray">Mapa interativo</span>
+      </div>
+    </div>
+
+    <div class="page-card" onclick="showDetail('contato')">
+      <div class="page-header">
+        <div class="page-badge" style="background:#FCEBEB;">📞</div>
+        <div><div class="page-title">Contato / Solicitar Coleta</div><div class="page-subtitle">Formulário de captação de leads</div></div>
+      </div>
+      <div class="page-meta">
+        <span class="badge badge-green">Conversão direta</span>
+        <span class="badge badge-amber">Lead capture</span>
+      </div>
+    </div>
+
+    <div class="page-card" onclick="showDetail('blog')">
+      <div class="page-header">
+        <div class="page-badge" style="background:#E6F1FB;">📝</div>
+        <div><div class="page-title">Blog / Conteúdo</div><div class="page-subtitle">Autoridade + tráfego orgânico</div></div>
+      </div>
+      <div class="page-meta">
+        <span class="badge badge-blue">SEO de longo prazo</span>
+        <span class="badge badge-gray">Opcional fase 2</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- DETAIL PANELS -->
+  <div id="detail-home" class="detail-panel">
+    <button class="back-btn" onclick="showList()">← Voltar às páginas</button>
+    <div style="background:#0F6E56;color:#fff;border-radius:10px;padding:14px 16px;margin-bottom:1rem;">
+      <div style="font-weight:500;font-size:15px;margin-bottom:2px;">🏠 Home</div>
+      <div style="font-size:12px;opacity:.85;">Objetivo: Converter visitante em lead em menos de 30 segundos</div>
+    </div>
+    <div class="detail-section">
+      <h3>Seções da página</h3>
+      <ul class="detail-list">
+        <li><span class="dot"></span>Hero com headline impactante + CTA "Solicitar coleta" em destaque verde</li>
+        <li><span class="dot"></span>Linha de credenciais: CNPJ, anos de operação, toneladas coletadas/mês</li>
+        <li><span class="dot"></span>3 pilares visuais: Coleta → Armazenamento → Destinação correta</li>
+        <li><span class="dot"></span>Mapa rápido com municípios atendidos (Baixa Mogiana + Sul de Minas)</li>
+        <li><span class="dot"></span>Depoimentos de prefeituras ou empresas parceiras</li>
+        <li><span class="dot"></span>Bloco "Por que escolher a Barão?" (capacidade, frota própria, equipe treinada)</li>
+        <li><span class="dot"></span>CTA final: formulário simplificado ou botão WhatsApp</li>
+      </ul>
+    </div>
+    <div class="cta-box">
+      <strong>CTA principal da página</strong>
+      <span>"Solicite a coleta agora — atendemos sua cidade"</span>
+    </div>
+  </div>
+
+  <div id="detail-sobre" class="detail-panel">
+    <button class="back-btn" onclick="showList()">← Voltar às páginas</button>
+    <div style="background:#BA7517;color:#fff;border-radius:10px;padding:14px 16px;margin-bottom:1rem;">
+      <div style="font-weight:500;font-size:15px;margin-bottom:2px;">🏢 Sobre a Empresa</div>
+      <div style="font-size:12px;opacity:.85;">Objetivo: Gerar confiança e legitimidade institucional</div>
+    </div>
+    <div class="detail-section">
+      <h3>Seções da página</h3>
+      <ul class="detail-list">
+        <li><span class="dot"></span>História da Barão Comércio de Pneus LTDA (fundação, missão)</li>
+        <li><span class="dot"></span>Dados institucionais: Razão social, CNPJ, unidade em Guaxupé-MG, matriz em Mogi Mirim-SP</li>
+        <li><span class="dot"></span>Capacidade operacional atual em números: 80–120 t/mês, 150 t armazenamento</li>
+        <li><span class="dot"></span>Projeção de expansão: 300 t armazenamento, 200–300 t/mês, picador/triturador futuro</li>
+        <li><span class="dot"></span>Equipe e frota própria (caminhões e carretas)</li>
+        <li><span class="dot"></span>Linha do tempo ou marcos operacionais</li>
+      </ul>
+    </div>
+    <div class="cta-box">
+      <strong>CTA principal da página</strong>
+      <span>"Conheça nossa operação — entre em contato"</span>
+    </div>
+  </div>
+
+  <div id="detail-servicos" class="detail-panel">
+    <button class="back-btn" onclick="showList()">← Voltar às páginas</button>
+    <div style="background:#185FA5;color:#fff;border-radius:10px;padding:14px 16px;margin-bottom:1rem;">
+      <div style="font-weight:500;font-size:15px;margin-bottom:2px;">⚙️ Serviços</div>
+      <div style="font-size:12px;opacity:.85;">Objetivo: Detalhar a oferta e qualificar o lead</div>
+    </div>
+    <div class="detail-section">
+      <h3>Seções da página</h3>
+      <ul class="detail-list">
+        <li><span class="dot"></span>Coleta de pneus inservíveis (municípios, empresas, pontos de descarte)</li>
+        <li><span class="dot"></span>Armazenamento temporário controlado (até 150 t hoje → 300 t após expansão)</li>
+        <li><span class="dot"></span>Destinação e encaminhamento para reciclagem ambientalmente adequada</li>
+        <li><span class="dot"></span>Logística própria: caminhões e carretas, rotas planejadas</li>
+        <li><span class="dot"></span>Serviços para prefeituras, empresas e pontos de descarte privados</li>
+        <li><span class="dot"></span>Futura descaracterização local (picador/triturador em Guaxupé)</li>
+      </ul>
+    </div>
+    <div class="cta-box">
+      <strong>CTA principal da página</strong>
+      <span>"Solicite um orçamento para sua empresa ou município"</span>
+    </div>
+  </div>
+
+  <div id="detail-ambiental" class="detail-panel">
+    <button class="back-btn" onclick="showList()">← Voltar às páginas</button>
+    <div style="background:#0F6E56;color:#fff;border-radius:10px;padding:14px 16px;margin-bottom:1rem;">
+      <div style="font-weight:500;font-size:15px;margin-bottom:2px;">🌿 Impacto Ambiental</div>
+      <div style="font-size:12px;opacity:.85;">Objetivo: Ser o diferencial que fecha contratos com prefeituras</div>
+    </div>
+    <div class="detail-section">
+      <h3>Seções da página</h3>
+      <ul class="detail-list">
+        <li><span class="dot"></span>Por que o descarte correto de pneus é obrigatório (Resolução CONAMA 416/2009)</li>
+        <li><span class="dot"></span>Riscos do descarte irregular: dengue, incêndio, multas municipais</li>
+        <li><span class="dot"></span>Processo de destinação adequada da Barão (cadeia de custódia)</li>
+        <li><span class="dot"></span>Certificados e documentação de destinação fornecidos ao cliente</li>
+        <li><span class="dot"></span>Impacto em números: toneladas recicladas, municípios beneficiados</li>
+        <li><span class="dot"></span>FAQ legal: responsabilidade do município + do fabricante (Política Nacional)</li>
+      </ul>
+    </div>
+    <div class="cta-box">
+      <strong>CTA principal da página</strong>
+      <span>"Garanta a conformidade ambiental do seu município — fale conosco"</span>
+    </div>
+  </div>
+
+  <div id="detail-municipios" class="detail-panel">
+    <button class="back-btn" onclick="showList()">← Voltar às páginas</button>
+    <div style="background:#444441;color:#fff;border-radius:10px;padding:14px 16px;margin-bottom:1rem;">
+      <div style="font-weight:500;font-size:15px;margin-bottom:2px;">📍 Municípios Atendidos</div>
+      <div style="font-size:12px;opacity:.85;">Objetivo: SEO local + mostrar capilaridade regional</div>
+    </div>
+    <div class="detail-section">
+      <h3>Seções da página</h3>
+      <ul class="detail-list">
+        <li><span class="dot"></span>Mapa visual da região Baixa Mogiana + Sul de Minas</li>
+        <li><span class="dot"></span>Lista de municípios com nome, distância da base de Guaxupé</li>
+        <li><span class="dot"></span>Destaque para a unidade de Guaxupé-MG e matriz em Mogi Mirim-SP</li>
+        <li><span class="dot"></span>Bloco "Sua cidade não está na lista?" → CTA de expansão</li>
+        <li><span class="dot"></span>Cada município = página própria (landpage SEO local, ex: "coleta pneus Guaxupé")</li>
+      </ul>
+    </div>
+    <div class="cta-box">
+      <strong>Estratégia SEO local</strong>
+      <span>Uma sub-página por município gera tráfego orgânico de alta intenção</span>
+    </div>
+  </div>
+
+  <div id="detail-contato" class="detail-panel">
+    <button class="back-btn" onclick="showList()">← Voltar às páginas</button>
+    <div style="background:#A32D2D;color:#fff;border-radius:10px;padding:14px 16px;margin-bottom:1rem;">
+      <div style="font-weight:500;font-size:15px;margin-bottom:2px;">📞 Contato / Solicitar Coleta</div>
+      <div style="font-size:12px;opacity:.85;">Objetivo: Converter visitante em lead qualificado</div>
+    </div>
+    <div class="detail-section">
+      <h3>Campos do formulário</h3>
+      <ul class="detail-list">
+        <li><span class="dot"></span>Nome completo / responsável</li>
+        <li><span class="dot"></span>Tipo: Município / Empresa / Ponto de coleta privado</li>
+        <li><span class="dot"></span>Cidade e estado</li>
+        <li><span class="dot"></span>Volume estimado (kg ou toneladas/mês)</li>
+        <li><span class="dot"></span>Telefone + Email</li>
+        <li><span class="dot"></span>Mensagem opcional</li>
+      </ul>
+    </div>
+    <div class="detail-section">
+      <h3>Outros elementos</h3>
+      <ul class="detail-list">
+        <li><span class="dot"></span>Botão WhatsApp flutuante (conversão rápida)</li>
+        <li><span class="dot"></span>Endereço da unidade de Guaxupé com mapa embutido</li>
+        <li><span class="dot"></span>Horário de atendimento</li>
+      </ul>
+    </div>
+    <div class="cta-box">
+      <strong>CTA principal da página</strong>
+      <span>"Solicite a coleta — respondemos em até 24h"</span>
+    </div>
+  </div>
+
+  <div id="detail-blog" class="detail-panel">
+    <button class="back-btn" onclick="showList()">← Voltar às páginas</button>
+    <div style="background:#185FA5;color:#fff;border-radius:10px;padding:14px 16px;margin-bottom:1rem;">
+      <div style="font-weight:500;font-size:15px;margin-bottom:2px;">📝 Blog / Conteúdo</div>
+      <div style="font-size:12px;opacity:.85;">Objetivo: Autoridade + tráfego orgânico sustentável</div>
+    </div>
+    <div class="detail-section">
+      <h3>Temas recomendados (fase 2)</h3>
+      <ul class="detail-list">
+        <li><span class="dot"></span>"Como descartar pneus inservíveis: guia para prefeituras"</li>
+        <li><span class="dot"></span>"Resolução CONAMA 416: o que municípios precisam saber"</li>
+        <li><span class="dot"></span>"Reciclagem de pneus: o que acontece após a coleta?"</li>
+        <li><span class="dot"></span>"Pneus inservíveis e dengue: riscos e soluções"</li>
+        <li><span class="dot"></span>"Como contratar uma empresa de coleta de pneus"</li>
+      </ul>
+    </div>
+    <div class="cta-box">
+      <strong>Recomendação</strong>
+      <span>Iniciar com 3–4 artigos estratégicos após lançamento do site principal</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== FLUXO TAB ===================== -->
+<div id="tab-fluxo" class="content" style="display:none;">
+  <div class="detail-section">
+    <h3>Funil de conversão por tipo de visitante</h3>
+  </div>
+
+  <div style="margin-bottom:1.5rem;">
+    <div class="flow-stage-title"><span class="flow-arrow">→</span> Jornada: Gestor municipal</div>
+    <div class="flow-steps">
+      <div class="flow-step"><strong>Busca Google</strong><span>"coleta pneus Guaxupé" ou "descarte pneus município"</span></div>
+      <div class="flow-step"><strong>Landing / Home</strong><span>Headline + mapa de cobertura</span></div>
+      <div class="flow-step"><strong>Ambiental</strong><span>Conformidade CONAMA, documentação</span></div>
+      <div class="flow-step"><strong>Solicitar Coleta</strong><span>Formulário com volume estimado</span></div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:1.5rem;">
+    <div class="flow-stage-title"><span class="flow-arrow">→</span> Jornada: Empresa privada</div>
+    <div class="flow-steps">
+      <div class="flow-step"><strong>Indicação ou busca</strong><span>Pesquisa direta pelo nome</span></div>
+      <div class="flow-step"><strong>Home ou Serviços</strong><span>Capacidade + logística própria</span></div>
+      <div class="flow-step"><strong>Sobre</strong><span>CNPJ, estrutura, credibilidade</span></div>
+      <div class="flow-step"><strong>WhatsApp / Contato</strong><span>Orçamento rápido</span></div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:1.5rem;">
+    <div class="flow-stage-title"><span class="flow-arrow">→</span> Jornada: Ponto de descarte / borracharia</div>
+    <div class="flow-steps">
+      <div class="flow-step"><strong>Instagram ou indicação</strong><span>Conteúdo visual</span></div>
+      <div class="flow-step"><strong>Home</strong><span>CTA rápido no hero</span></div>
+      <div class="flow-step"><strong>WhatsApp</strong><span>Conversão direta</span></div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+  <div class="detail-section" style="margin-top:1rem;">
+    <h3>Funil geral — volume estimado</h3>
+  </div>
+
+  <div class="funnel-visual">
+    <div class="funnel-row">
+      <div class="funnel-label" style="font-size:12px;color:var(--color-text-secondary);">Visitantes</div>
+      <div class="funnel-bar" style="width:85%;background:#1D9E75;">100% visitam o site</div>
+    </div>
+    <div class="funnel-row">
+      <div class="funnel-label" style="font-size:12px;color:var(--color-text-secondary);">Engajados</div>
+      <div class="funnel-bar" style="width:60%;background:#0F6E56;">60% acessam 2+ páginas</div>
+    </div>
+    <div class="funnel-row">
+      <div class="funnel-label" style="font-size:12px;color:var(--color-text-secondary);">Interessados</div>
+      <div class="funnel-bar" style="width:35%;background:#085041;">35% chegam ao contato</div>
+    </div>
+    <div class="funnel-row">
+      <div class="funnel-label" style="font-size:12px;color:var(--color-text-secondary);">Leads</div>
+      <div class="funnel-bar" style="width:18%;background:#BA7517;">18% enviam formulário</div>
+    </div>
+    <div class="funnel-row">
+      <div class="funnel-label" style="font-size:12px;color:var(--color-text-secondary);">Clientes</div>
+      <div class="funnel-bar" style="width:8%;background:#633806;">8% viram contratos</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== NAVEGAÇÃO TAB ===================== -->
+<div id="tab-nav" class="content" style="display:none;">
+  <div class="detail-section">
+    <h3>Menu principal (header)</h3>
+  </div>
+  <div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:10px;overflow:hidden;margin-bottom:1.5rem;">
+    <div class="nav-item primary"><div class="nav-icon" style="background:#E1F5EE;color:#0F6E56;">H</div>Home</div>
+    <div class="nav-item primary"><div class="nav-icon" style="background:#FAEEDA;color:#BA7517;">S</div>Sobre</div>
+    <div class="nav-item primary"><div class="nav-icon" style="background:#E6F1FB;color:#185FA5;">⚙</div>Serviços</div>
+    <div class="nav-item sub">→ Coleta de pneus</div>
+    <div class="nav-item sub">→ Armazenamento</div>
+    <div class="nav-item sub">→ Destinação / Reciclagem</div>
+    <div class="nav-item primary"><div class="nav-icon" style="background:#E1F5EE;color:#0F6E56;">🌿</div>Impacto Ambiental</div>
+    <div class="nav-item primary"><div class="nav-icon" style="background:#F1EFE8;color:#444441;">📍</div>Municípios</div>
+    <div class="nav-item primary" style="color:#0F6E56;"><div class="nav-icon" style="background:#0F6E56;color:#fff;">→</div>Solicitar Coleta <span style="margin-left:8px;font-size:11px;background:#0F6E56;color:#fff;padding:2px 8px;border-radius:4px;">CTA</span></div>
+  </div>
+
+  <div class="detail-section">
+    <h3>Footer</h3>
+  </div>
+  <div style="background:var(--color-background-secondary);border-radius:10px;padding:14px;font-size:13px;color:var(--color-text-secondary);line-height:2;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div>
+        <div style="font-weight:500;color:var(--color-text-primary);margin-bottom:6px;">Barão Pneus</div>
+        <div>CNPJ: 00.472.839/0001-22</div>
+        <div>Guaxupé – MG</div>
+        <div>Mogi Mirim – SP (matriz)</div>
+      </div>
+      <div>
+        <div style="font-weight:500;color:var(--color-text-primary);margin-bottom:6px;">Links úteis</div>
+        <div>Política de privacidade</div>
+        <div>Certificados ambientais</div>
+        <div>Resolução CONAMA 416</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:1.5rem;" class="detail-section">
+    <h3>Elementos fixos em toda página</h3>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px;">
+    <div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:8px;padding:10px 14px;font-size:13px;display:flex;align-items:center;gap:10px;">
+      <span style="font-size:18px;">💬</span>
+      <span><strong style="font-weight:500;">Botão WhatsApp flutuante</strong> — visível em todas as páginas, canto inferior direito</span>
+    </div>
+    <div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:8px;padding:10px 14px;font-size:13px;display:flex;align-items:center;gap:10px;">
+      <span style="font-size:18px;">🔔</span>
+      <span><strong style="font-weight:500;">Banner de conformidade</strong> — "Descarte legal conforme CONAMA 416"</span>
+    </div>
+    <div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:8px;padding:10px 14px;font-size:13px;display:flex;align-items:center;gap:10px;">
+      <span style="font-size:18px;">📊</span>
+      <span><strong style="font-weight:500;">Contador dinâmico</strong> — toneladas coletadas no mês (atualizado manualmente)</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SEO TAB ===================== -->
+<div id="tab-seo" class="content" style="display:none;">
+  <div class="detail-section">
+    <h3>Palavras-chave prioritárias</h3>
+  </div>
+  <div style="margin-bottom:1.5rem;">
+    <div style="margin-bottom:8px;font-size:13px;color:var(--color-text-secondary);">Alto volume / alta intenção</div>
+    <span class="keyword-chip">coleta de pneus inservíveis</span>
+    <span class="keyword-chip">descarte pneus municípios</span>
+    <span class="keyword-chip">reciclagem pneus MG</span>
+    <span class="keyword-chip">empresa coleta pneus Guaxupé</span>
+    <span class="keyword-chip">destinação pneus Sul de Minas</span>
+    <span class="keyword-chip">pneu inservível CONAMA</span>
+  </div>
+  <div style="margin-bottom:1.5rem;">
+    <div style="margin-bottom:8px;font-size:13px;color:var(--color-text-secondary);">Cauda longa / conversão</div>
+    <span class="keyword-chip">como descartar pneus inservíveis prefeitura</span>
+    <span class="keyword-chip">empresa coleta pneus Baixa Mogiana</span>
+    <span class="keyword-chip">contrato coleta pneus município MG</span>
+  </div>
+
+  <div class="section-divider"></div>
+  <div class="detail-section" style="margin-top:1rem;">
+    <h3>Estratégia de conversão por prioridade</h3>
+  </div>
+  <div class="priority-grid">
+    <div class="priority-card highlight">
+      <h4>1. WhatsApp</h4>
+      <p>Botão flutuante visível em todo o site. Converte visitantes de borracharias e empresas em minutos.</p>
+    </div>
+    <div class="priority-card highlight">
+      <h4>2. Formulário qualificado</h4>
+      <p>Campo de volume estimado qualifica o lead antes do contato, economizando tempo comercial.</p>
+    </div>
+    <div class="priority-card">
+      <h4>3. SEO local</h4>
+      <p>Sub-página por município garante ranqueamento para prefeituras buscando solução ativa.</p>
+    </div>
+    <div class="priority-card">
+      <h4>4. Conteúdo ambiental</h4>
+      <p>Página de impacto ambiental fecha contratos públicos onde conformidade é obrigatória.</p>
+    </div>
+    <div class="priority-card">
+      <h4>5. Prova social</h4>
+      <p>Logos de municípios e empresas atendidas aumentam taxa de conversão em 20–40%.</p>
+    </div>
+    <div class="priority-card">
+      <h4>6. Blog (fase 2)</h4>
+      <p>Artigos técnicos geram tráfego orgânico qualificado de gestores municipais a longo prazo.</p>
+    </div>
+  </div>
+
+  <div style="margin-top:1.5rem;background:var(--color-background-secondary);border-radius:10px;padding:14px 16px;">
+    <div style="font-size:13px;font-weight:500;margin-bottom:8px;color:var(--color-text-primary);">Fases de lançamento recomendadas</div>
+    <div style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--color-text-secondary);">
+      <div><strong style="color:var(--color-text-primary);font-weight:500;">Fase 1 (lançamento):</strong> Home + Serviços + Sobre + Contato</div>
+      <div><strong style="color:var(--color-text-primary);font-weight:500;">Fase 2 (mês 2–3):</strong> Impacto Ambiental + Municípios + SEO local</div>
+      <div><strong style="color:var(--color-text-primary);font-weight:500;">Fase 3 (mês 4+):</strong> Blog + sub-páginas por cidade + integração CRM</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function showTab(name) {
+    ['overview','fluxo','nav','seo'].forEach(t => {
+      document.getElementById('tab-'+t).style.display = t === name ? '' : 'none';
+    });
+    document.querySelectorAll('.tab').forEach((el, i) => {
+      el.classList.toggle('active', ['overview','fluxo','nav','seo'][i] === name);
+    });
+    if(name === 'overview') showList();
+  }
+
+  function showDetail(id) {
+    document.getElementById('overview-list').style.display = 'none';
+    document.querySelectorAll('.detail-panel').forEach(p => p.classList.remove('visible'));
+    const panel = document.getElementById('detail-' + id);
+    if(panel) panel.classList.add('visible');
+  }
+
+  function showList() {
+    document.getElementById('overview-list').style.display = '';
+    document.querySelectorAll('.detail-panel').forEach(p => p.classList.remove('visible'));
+  }
+</script>
