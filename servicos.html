@@ -10,11 +10,18 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Serviços | Ciclonew Reciclagem">
   <meta property="og:description" content="Da solicitação ao certificado de destinação: conheça as etapas e solicite sua coleta.">
-  <link rel="icon" href="assets/logo-ciclonew.png">
+  <meta property="og:url" content="https://ciclonewreciclagem.com.br/servicos">
+  <meta property="og:image" content="https://ciclonewreciclagem.com.br/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ciclonewreciclagem.com.br/assets/og-image.jpg">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/servicos.css">
   <script src="js/main.js" defer></script>
   <script src="js/servicos.js" defer></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Service","name":"Coleta e destinação de pneus inservíveis","description":"Coleta, armazenamento temporário e destinação ambientalmente adequada de pneus inservíveis com documentação completa.","url":"https://ciclonewreciclagem.com.br/servicos","provider":{"@type":"LocalBusiness","name":"Ciclonew Reciclagem Ltda","telephone":"+55-19-99676-4474","email":"ciclonewreciclagemltda@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Guaxupé","addressRegion":"MG","addressCountry":"BR"}},"areaServed":["Guaxupé","Baixa Mogiana","Sul de Minas Gerais"]}
+  </script>
 </head>
 <body>
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -22,7 +29,7 @@
   <header class="site-header" id="topo">
     <div class="wrap header-inner">
       <a class="brand" href="index.html" aria-label="Ciclonew Reciclagem — início">
-        <img src="assets/logo-ciclonew.png" alt="Logotipo da Ciclonew Reciclagem Ltda." width="180" height="52">
+        <img src="assets/logo-ciclonew.webp" alt="Logotipo da Ciclonew Reciclagem Ltda." width="180" height="60">
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menu">
         <span></span><span></span><span></span>
@@ -71,7 +78,7 @@
         <div>
           <h2 id="etapas-titulo" class="section-title">O que fazemos em cada etapa</h2>
           <p class="section-lead">A mesma operação atende pequenos geradores e grandes contratos, com rastreabilidade em cada fase.</p>
-          <img class="etapas-foto" src="assets/coleta-pneus.jpg" alt="Coleta de pneus inservíveis com caminhão e equipe da Ciclonew" loading="lazy">
+          <img class="etapas-foto" src="assets/coleta-pneus.webp" alt="Coleta de pneus inservíveis com caminhão e equipe da Ciclonew" width="526" height="445" loading="lazy" decoding="async">
         </div>
         <div class="acordeao">
           <details class="acordeao-item" open>
@@ -162,7 +169,7 @@
             <li>Sem burocracia para começar</li>
           </ul>
         </div>
-        <form class="formulario" id="form-coleta">
+        <form class="formulario" id="form-coleta" aria-labelledby="form-titulo">
           <div class="campo">
             <label for="nome">Nome completo ou razão social</label>
             <input id="nome" name="nome" type="text" autocomplete="name" required placeholder="Como devemos te chamar?">
@@ -193,7 +200,7 @@
           </div>
           <div class="campo">
             <label for="telefone">Telefone / WhatsApp</label>
-            <input id="telefone" name="telefone" type="tel" autocomplete="tel" required placeholder="(00) 00000-0000">
+            <input id="telefone" name="telefone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="(00) 00000-0000">
           </div>
           <div class="campo">
             <label for="email">E-mail</label>
@@ -203,8 +210,11 @@
             <label for="mensagem">Detalhes adicionais (opcional)</label>
             <textarea id="mensagem" name="mensagem" rows="3" placeholder="Local do descarte, prazo ou outras informações"></textarea>
           </div>
+          <div class="campo campo-largo consentimento">
+            <label for="consentimento"><input id="consentimento" name="consentimento" type="checkbox" required> Autorizo o uso dos dados informados para retorno sobre esta solicitação, conforme a LGPD.</label>
+          </div>
           <button class="btn btn-primary" type="submit">Enviar solicitação <span aria-hidden="true">→</span></button>
-          <p class="form-aviso">Ao enviar, você será direcionado ao WhatsApp com a mensagem pronta. Nenhum dado é armazenado neste protótipo.</p>
+          <p class="form-aviso">Ao enviar, você será direcionado ao WhatsApp com a mensagem pronta. Os dados vão apenas nessa conversa; este site não armazena suas informações.</p>
         </form>
       </div>
     </section>
@@ -214,40 +224,40 @@
       <div class="wrap">
         <h2 id="parceiros-titulo">Empresas e entidades parceiras</h2>
         <div class="logos-parceiros">
-          <img src="assets/parceiros/28.png" alt="Logotipo da Cral" loading="lazy">
-          <img src="assets/parceiros/29.png" alt="Logotipo da Talamoni" loading="lazy">
-          <img src="assets/parceiros/30.png" alt="Logotipo da Reciclanip" loading="lazy">
-          <img src="assets/parceiros/31.png" alt="Logotipo da Metal3 Máquinas e Equipamentos" loading="lazy">
-          <img src="assets/parceiros/32.png" alt="Logotipo da Campneus" loading="lazy">
-          <img src="assets/parceiros/33.png" alt="Logotipo de empresa parceira da Ciclonew" loading="lazy">
-          <img src="assets/parceiros/34.png" alt="Logotipo de empresa parceira da Ciclonew" loading="lazy">
-          <img src="assets/parceiros/35.png" alt="Logotipo de empresa parceira da Ciclonew" loading="lazy">
-          <img src="assets/parceiros/36.png" alt="Logotipo de empresa parceira da Ciclonew" loading="lazy">
-          <img src="assets/parceiros/37.png" alt="Logotipo de empresa parceira da Ciclonew" loading="lazy">
-          <img src="assets/parceiros/38.png" alt="Logotipo de empresa parceira da Ciclonew" loading="lazy">
-          <img src="assets/parceiros/39.png" alt="Logotipo de empresa parceira da Ciclonew" loading="lazy">
-          <img src="assets/parceiros/40.png" alt="Logotipo de empresa parceira da Ciclonew" loading="lazy">
-          <img src="assets/parceiros/41.png" alt="Logotipo de empresa parceira da Ciclonew" loading="lazy">
-          <img src="assets/parceiros/42.png" alt="Logotipo de empresa parceira da Ciclonew" loading="lazy">
-          <img src="assets/parceiros/43.png" alt="Logotipo de empresa parceira da Ciclonew" loading="lazy">
-          <img src="assets/parceiros/44.png" alt="Logotipo de empresa parceira da Ciclonew" loading="lazy">
-          <img src="assets/parceiros/45.png" alt="Logotipo de empresa parceira da Ciclonew" loading="lazy">
-          <img src="assets/parceiros/46.png" alt="Logotipo de empresa parceira da Ciclonew" loading="lazy">
-          <img src="assets/parceiros/47.png" alt="Logotipo de empresa parceira da Ciclonew" loading="lazy">
-          <img src="assets/parceiros/48.png" alt="Logotipo de empresa parceira da Ciclonew" loading="lazy">
-          <img src="assets/parceiros/49.png" alt="Logotipo de empresa parceira da Ciclonew" loading="lazy">
-          <img src="assets/parceiros/50.png" alt="Logotipo de empresa parceira da Ciclonew" loading="lazy">
-          <img src="assets/parceiros/51.png" alt="Logotipo de empresa parceira da Ciclonew" loading="lazy">
-          <img src="assets/parceiros/52.png" alt="Logotipo de empresa parceira da Ciclonew" loading="lazy">
-          <img src="assets/parceiros/53.png" alt="Logotipo de empresa parceira da Ciclonew" loading="lazy">
-          <img src="assets/parceiros/54.png" alt="Logotipo de empresa parceira da Ciclonew" loading="lazy">
-          <img src="assets/parceiros/55.png" alt="Logotipo de empresa parceira da Ciclonew" loading="lazy">
-          <img src="assets/parceiros/56.png" alt="Logotipo de empresa parceira da Ciclonew" loading="lazy">
-          <img src="assets/parceiros/57.png" alt="Logotipo de empresa parceira da Ciclonew" loading="lazy">
-          <img src="assets/parceiros/58.png" alt="Logotipo de empresa parceira da Ciclonew" loading="lazy">
-          <img src="assets/parceiros/59.png" alt="Logotipo de empresa parceira da Ciclonew" loading="lazy">
-          <img src="assets/parceiros/60.png" alt="Logotipo de empresa parceira da Ciclonew" loading="lazy">
-          <img src="assets/parceiros/61.png" alt="Logotipo de empresa parceira da Ciclonew" loading="lazy">
+          <img src="assets/parceiros/28.webp" alt="Logotipo da Cral" width="250" height="250" loading="lazy" decoding="async">
+          <img src="assets/parceiros/29.webp" alt="Logotipo da Talamoni" width="250" height="250" loading="lazy" decoding="async">
+          <img src="assets/parceiros/30.webp" alt="Logotipo da Reciclanip" width="250" height="250" loading="lazy" decoding="async">
+          <img src="assets/parceiros/31.webp" alt="Logotipo da Metal3 Máquinas e Equipamentos" width="250" height="250" loading="lazy" decoding="async">
+          <img src="assets/parceiros/32.webp" alt="Logotipo da Campneus" width="250" height="250" loading="lazy" decoding="async">
+          <img src="assets/parceiros/33.webp" alt="Logotipo de empresa parceira da Ciclonew" width="250" height="250" loading="lazy" decoding="async">
+          <img src="assets/parceiros/34.webp" alt="Logotipo de empresa parceira da Ciclonew" width="250" height="250" loading="lazy" decoding="async">
+          <img src="assets/parceiros/35.webp" alt="Logotipo de empresa parceira da Ciclonew" width="250" height="250" loading="lazy" decoding="async">
+          <img src="assets/parceiros/36.webp" alt="Logotipo de empresa parceira da Ciclonew" width="250" height="250" loading="lazy" decoding="async">
+          <img src="assets/parceiros/37.webp" alt="Logotipo de empresa parceira da Ciclonew" width="250" height="250" loading="lazy" decoding="async">
+          <img src="assets/parceiros/38.webp" alt="Logotipo de empresa parceira da Ciclonew" width="250" height="250" loading="lazy" decoding="async">
+          <img src="assets/parceiros/39.webp" alt="Logotipo de empresa parceira da Ciclonew" width="250" height="250" loading="lazy" decoding="async">
+          <img src="assets/parceiros/40.webp" alt="Logotipo de empresa parceira da Ciclonew" width="250" height="250" loading="lazy" decoding="async">
+          <img src="assets/parceiros/41.webp" alt="Logotipo de empresa parceira da Ciclonew" width="250" height="250" loading="lazy" decoding="async">
+          <img src="assets/parceiros/42.webp" alt="Logotipo de empresa parceira da Ciclonew" width="250" height="250" loading="lazy" decoding="async">
+          <img src="assets/parceiros/43.webp" alt="Logotipo de empresa parceira da Ciclonew" width="250" height="250" loading="lazy" decoding="async">
+          <img src="assets/parceiros/44.webp" alt="Logotipo de empresa parceira da Ciclonew" width="250" height="250" loading="lazy" decoding="async">
+          <img src="assets/parceiros/45.webp" alt="Logotipo de empresa parceira da Ciclonew" width="250" height="250" loading="lazy" decoding="async">
+          <img src="assets/parceiros/46.webp" alt="Logotipo de empresa parceira da Ciclonew" width="250" height="250" loading="lazy" decoding="async">
+          <img src="assets/parceiros/47.webp" alt="Logotipo de empresa parceira da Ciclonew" width="250" height="250" loading="lazy" decoding="async">
+          <img src="assets/parceiros/48.webp" alt="Logotipo de empresa parceira da Ciclonew" width="250" height="250" loading="lazy" decoding="async">
+          <img src="assets/parceiros/49.webp" alt="Logotipo de empresa parceira da Ciclonew" width="250" height="250" loading="lazy" decoding="async">
+          <img src="assets/parceiros/50.webp" alt="Logotipo de empresa parceira da Ciclonew" width="250" height="250" loading="lazy" decoding="async">
+          <img src="assets/parceiros/51.webp" alt="Logotipo de empresa parceira da Ciclonew" width="250" height="250" loading="lazy" decoding="async">
+          <img src="assets/parceiros/52.webp" alt="Logotipo de empresa parceira da Ciclonew" width="250" height="250" loading="lazy" decoding="async">
+          <img src="assets/parceiros/53.webp" alt="Logotipo de empresa parceira da Ciclonew" width="250" height="250" loading="lazy" decoding="async">
+          <img src="assets/parceiros/54.webp" alt="Logotipo de empresa parceira da Ciclonew" width="250" height="250" loading="lazy" decoding="async">
+          <img src="assets/parceiros/55.webp" alt="Logotipo de empresa parceira da Ciclonew" width="250" height="250" loading="lazy" decoding="async">
+          <img src="assets/parceiros/56.webp" alt="Logotipo de empresa parceira da Ciclonew" width="250" height="250" loading="lazy" decoding="async">
+          <img src="assets/parceiros/57.webp" alt="Logotipo de empresa parceira da Ciclonew" width="250" height="250" loading="lazy" decoding="async">
+          <img src="assets/parceiros/58.webp" alt="Logotipo de empresa parceira da Ciclonew" width="250" height="250" loading="lazy" decoding="async">
+          <img src="assets/parceiros/59.webp" alt="Logotipo de empresa parceira da Ciclonew" width="250" height="250" loading="lazy" decoding="async">
+          <img src="assets/parceiros/60.webp" alt="Logotipo de empresa parceira da Ciclonew" width="250" height="250" loading="lazy" decoding="async">
+          <img src="assets/parceiros/61.webp" alt="Logotipo de empresa parceira da Ciclonew" width="250" height="250" loading="lazy" decoding="async">
         </div>
       </div>
     </section>
@@ -255,7 +265,7 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <a href="index.html"><img src="assets/logo-ciclonew.png" alt="Ciclonew Reciclagem Ltda." width="160" height="46" loading="lazy"></a>
+      <a href="index.html"><img src="assets/logo-ciclonew.webp" alt="Ciclonew Reciclagem Ltda." width="170" height="57" loading="lazy" decoding="async"></a>
       <p>Ciclonew Reciclagem Ltda. · CNPJ 60.236.574/0002-76 · Guaxupé, MG · Matriz em Mogi Mirim, SP</p>
       <p><a href="https://wa.me/5519996764474">(19) 99676-4474</a> · <a href="mailto:ciclonewreciclagemltda@gmail.com">ciclonewreciclagemltda@gmail.com</a></p>
     </div>

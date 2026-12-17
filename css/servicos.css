@@ -96,3 +96,8 @@
   .logos-parceiros { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
   .logos-parceiros img { height: 70px; }
 }
+
+/* Validação e consentimento (Fase B) */
+.campo input:user-invalid, .campo select:user-invalid, .campo textarea:user-invalid { border-color: #b3261e; box-shadow: 0 0 0 3px rgba(179,38,30,.14); }
+.consentimento label { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; color: #5f5f59; cursor: pointer; }
+.consentimento input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--verde); }

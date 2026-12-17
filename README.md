@@ -40,7 +40,7 @@ site/
 
 ## Plano de evolução (análise de 17/12/2026)
 - **Fase A — higiene do repositório** (feita): remoção de arquivos estranhos, site na raiz, `.gitignore`, este README.
-- **Fase B — correções da base**: imagens otimizadas (srcset/dimensões), contraste, SEO técnico (schema, sitemap, robots, OG absoluto), formulário com LGPD, navegação Home ↔ Serviços.
+- **Fase B — correções da base** (feita): imagens WebP otimizadas com dimensões/srcset, logo recortada (189 KB → 18 KB), favicon próprio, contraste corrigido, SEO técnico (schema.org, sitemap, robots, OG absoluto, página 404), formulário com consentimento LGPD e validação `:user-invalid`, navegação Home → Serviços. Canonical/sitemap/OG já apontam para o domínio futuro; enquanto ele não é registrado, o teste é local.
 - **Fase C — páginas que faltam**: Contato, Sobre, Ambiental, Municípios.
 - **Fase D — publicação**: registrar domínio, Cloudflare Pages, Search Console.
 
