@@ -1,0 +1,26 @@
+/* Página Municípios — complementa styles.css e servicos.css */
+
+.busca-cidade { margin-top: 28px; max-width: 480px; display: grid; gap: 7px; }
+.busca-cidade label { font-size: 14px; font-weight: 600; }
+.busca-cidade input { min-height: 48px; border: 1px solid var(--borda); border-radius: var(--raio-sm); padding: 10px 14px; font: inherit; font-size: 16px; background: #fff; }
+.busca-cidade input:focus { outline: none; border-color: var(--verde-mid); box-shadow: 0 0 0 3px rgba(29,158,117,.15); }
+.busca-resultado { font-size: 14px; color: var(--muted); min-height: 1.2em; }
+
+.grupo-cidades { margin-top: 44px; }
+.grupo-cidades h3 { font-size: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.grupo-contagem { font-size: 12px; font-weight: 600; color: var(--verde); background: var(--verde-claro); border-radius: 20px; padding: 4px 12px; }
+.grupo-cidades > p { margin-top: 6px; color: var(--muted); }
+.cidades { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.cidade { border: 1px solid var(--borda); background: #fff; border-radius: 20px; padding: 8px 16px; font-size: 15px; font-weight: 500; }
+.cidade span { color: var(--verde); font-weight: 700; font-size: 12px; margin-left: 4px; }
+.cidade[hidden], .grupo-cidades[hidden] { display: none; }
+
+.sec-cobertura { background: var(--cinza); }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 44px; }
+.sec-verificar { background: var(--verde-claro); }
+.verificar-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 72px); align-items: start; }
+.verificar-form { grid-template-columns: 1fr; }
+
+@media (max-width: 820px) {
+  .grid-2, .verificar-grid { grid-template-columns: 1fr; }
+}

@@ -1,7 +1,7 @@
 # Ciclonew Reciclagem — site institucional
 
 Site estático (HTML/CSS/JS, sem dependências) da Ciclonew Reciclagem Ltda.
-Estado atual: protótipo em teste local — Home, Serviços, Contato, Ambiental e Sobre prontas; domínio ainda não registrado e site ainda não publicado.
+Estado atual: protótipo em teste local — Home, Serviços, Contato, Ambiental, Sobre e Municípios prontas; domínio ainda não registrado e site ainda não publicado.
 
 ## Testar localmente
 Opção simples: abrir `index.html` no navegador.
@@ -28,6 +28,7 @@ site/
 ├── index.html          Home (hero, números, pilares, cobertura, diferenciais, processo, CTA)
 ├── servicos.html       Serviços (processo, etapas, capacidade, público, documentação, formulário WhatsApp, parceiros)
 ├── contato.html        Contato (perfil adaptativo, formulário WhatsApp, canais diretos, FAQ)
+├── municipios.html     Municípios (42 atendidos, busca, cobertura, consulta WhatsApp)
 ├── sobre.html          Sobre (operação, números, unidades, diferenciais)
 ├── ambiental.html      Impacto Ambiental (riscos, legislação, cadeia, impacto, documentação)
 ├── css/
@@ -44,7 +45,7 @@ site/
 ## Plano de evolução (análise de 17/12/2026)
 - **Fase A — higiene do repositório** (feita): remoção de arquivos estranhos, site na raiz, `.gitignore`, este README.
 - **Fase B — correções da base** (feita): imagens WebP otimizadas com dimensões/srcset, logo recortada (189 KB → 18 KB), favicon próprio, contraste corrigido, SEO técnico (schema.org, sitemap, robots, OG absoluto, página 404), formulário com consentimento LGPD e validação `:user-invalid`, navegação Home → Serviços. Canonical/sitemap/OG já apontam para o domínio futuro; enquanto ele não é registrado, o teste é local.
-- **Fase C — páginas que faltam**: Contato, Ambiental e Sobre (feitas), Municípios.
+- **Fase C — páginas que faltam**: Contato, Ambiental, Sobre e Municípios (feitas) — Fase C completa.
 - **Fase D — publicação**: registrar domínio, Cloudflare Pages, Search Console.
 
 ## Pendências de conteúdo
