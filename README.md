@@ -19,7 +19,8 @@ Depois abrir http://localhost:8000 no navegador. Para parar, `Ctrl+C` no termina
 - Unidade: Guaxupé, MG · Matriz: Mogi Mirim, SP
 - WhatsApp: (19) 99676-4474 · https://wa.me/5519996764474
 - E-mail: ciclonewreciclagemltda@gmail.com
-- Domínio pretendido: ciclonewreciclagem.com.br (ainda não registrado — decisão de 17/12/2026: testar local por enquanto)
+- Publicado em https://ciclonewreciclagem.pages.dev (Cloudflare Pages, gratuito, desde 18/12/2026; cada push na master republica automaticamente)
+- Domínio pretendido: ciclonewreciclagem.com.br (ainda não registrado; ligar ao mesmo projeto Pages se/quando a empresa pagar o registro)
 - Capacidade (confirmada em 17/12/2026): 120–600 t/mês recebidas · 300 t/mês processadas · 300 t/mês transferidas entre filiais
 
 ## Estrutura
@@ -46,7 +47,7 @@ site/
 - **Fase A — higiene do repositório** (feita): remoção de arquivos estranhos, site na raiz, `.gitignore`, este README.
 - **Fase B — correções da base** (feita): imagens WebP otimizadas com dimensões/srcset, logo recortada (189 KB → 18 KB), favicon próprio, contraste corrigido, SEO técnico (schema.org, sitemap, robots, OG absoluto, página 404), formulário com consentimento LGPD e validação `:user-invalid`, navegação Home → Serviços. Canonical/sitemap/OG já apontam para o domínio futuro; enquanto ele não é registrado, o teste é local.
 - **Fase C — páginas que faltam**: Contato, Ambiental, Sobre e Municípios (feitas) — Fase C completa.
-- **Fase D — publicação**: registrar domínio, Cloudflare Pages, Search Console.
+- **Fase D — publicação**: site no ar em ciclonewreciclagem.pages.dev (gratuito); domínio .com.br e Search Console quando a empresa decidir.
 
 ## Pendências de conteúdo
 - Lista de municípios atendidos.

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ciclonewreciclagem.com.br/sitemap.xml
+Sitemap: https://ciclonewreciclagem.pages.dev/sitemap.xml
