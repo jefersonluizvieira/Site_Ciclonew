@@ -12,7 +12,7 @@
    '<a href="servicos.html">🚛 Quero coleta de pneus</a>'+
    '<a href="municipios.html">📍 Minha cidade é atendida?</a>'+
    '<a href="ambiental.html">🌱 Documentação e meio ambiente</a>'+
-   '<a href="contato.html">💬 Falar com a Ciclonew</a></div>'+
+   '<a href="https://wa.me/5519996764474" target="_blank" rel="noopener">💬 Chamar no WhatsApp</a><a href="contato.html">✉️ Página de contato</a></div>'+
    '<button class="mascote-btn" aria-label="Abrir ajuda do mascote Ciclonew"><img src="assets/mascote-ciclonew.png" alt="Mascote Ciclonew: pneu de capacete e colete verde acenando"></button>';
   document.body.appendChild(wrap);
   var balao=wrap.querySelector('.mascote-balao'),menu=wrap.querySelector('.mascote-menu'),btn=wrap.querySelector('.mascote-btn');
