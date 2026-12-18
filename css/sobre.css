@@ -1,0 +1,12 @@
+/* Página Sobre — complementa styles.css e servicos.css */
+
+.foto-sobre { margin-top: 0; }
+.sec-numeros-sobre { background: var(--verde-claro); }
+.sec-numeros-sobre .section-title { color: var(--verde-hover); }
+.sec-unidades { background: var(--cinza); }
+.unidade-detalhe { margin-top: 14px; font-size: 14px; font-weight: 600; color: var(--verde); }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 44px; }
+
+@media (max-width: 720px) {
+  .grid-2 { grid-template-columns: 1fr; }
+}
